@@ -95,37 +95,260 @@
 
 <FORM name="Keypad" action="" onsubmit="return false;">
 <style type="text/css">
-#sciCalcWrap{max-width:640px;margin:0 auto;text-align:center;font-family:Verdana,Arial,Helvetica,sans-serif;}
-#sciExprBox{width:96%;font-size:12px;color:#555;border:1px solid #bbb;border-radius:6px;padding:4px 6px;margin-bottom:4px;background:#f7f7f7;text-align:right;box-sizing:border-box;}
-#sciReadOut{width:96%;font-size:24px;font-weight:bold;border:2px solid #888;border-radius:6px;padding:6px;text-align:right;box-sizing:border-box;background:#fff;}
-#sciModeRow{display:flex;gap:6px;justify-content:center;align-items:center;margin:6px 0;flex-wrap:wrap;font-size:12px;}
-.sciModeBtn{background:#eef;border:1px solid #99c;border-radius:12px;padding:2px 10px;cursor:pointer;font-size:12px;}
-.sciModeBtn.active{background:#36c;color:#fff;border-color:#36c;}
-#sciCalcWrap{max-width:520px;}
-#sciGrid{display:block;margin:4px auto;max-width:500px;}
-#sciSection{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:2px auto;}
-#basicSection{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px auto;}
-.sciSectionLabel{font-size:11px;color:#7a9bd4;font-weight:bold;text-align:left;margin:6px 2px 4px;letter-spacing:1px;}
-#sciSection input[type="Button"],#basicSection input[type="Button"]{width:100%;padding:10px 2px;font-size:15px;border-radius:6px;border:1px solid #888;background:#f0f0f0;cursor:pointer;}
-#sciSection input[type="Button"].sci{background:#e8eefc;border-color:#7a9bd4;}
-#basicSection input[type="Button"].op,#sciSection input[type="Button"].op{background:#ffe8c8;border-color:#d49a4a;font-weight:bold;}
-#basicSection input[type="Button"].eq{background:#4a90d9;color:#fff;border-color:#2f6cb0;font-weight:bold;font-size:17px;padding:10px 2px;}
+#sciCalcWrap{
+  max-width:540px;
+  margin:14px auto 22px;
+  padding:16px;
+  border-radius:16px;
+  background:#f8fafc;
+  border:1px solid #d8e1ec;
+  box-shadow:0 10px 28px rgba(15,23,42,0.08),0 2px 6px rgba(15,23,42,0.04);
+  text-align:center;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Verdana,sans-serif;
+  box-sizing:border-box;
+}
+#sciDisplayCard{
+  background:#0f172a;
+  border-radius:12px;
+  padding:10px 12px 8px;
+  margin-bottom:10px;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.35);
+  border:1px solid #1e293b;
+}
+#sciExprRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:20px;
+  margin-bottom:2px;
+}
+#sciExprBox{
+  flex:1 1 auto;
+  width:100%;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;
+  color:#94a3b8;
+  border:0;
+  padding:0;
+  background:transparent;
+  text-align:right;
+  outline:none;
+  box-sizing:border-box;
+}
+#sciLivePreview{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;
+  color:#38bdf8;
+  white-space:nowrap;
+  opacity:0.9;
+}
+#sciReadOut{
+  width:100%;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums;
+  font-size:28px;
+  font-weight:700;
+  color:#f8fafc;
+  border:0;
+  padding:2px 0;
+  text-align:right;
+  box-sizing:border-box;
+  background:transparent;
+  outline:none;
+}
+#sciModeRow{
+  display:flex;
+  gap:6px;
+  justify-content:space-between;
+  align-items:center;
+  margin:0 0 10px;
+  flex-wrap:wrap;
+  font-size:12px;
+}
+.sciModeGroup{
+  display:flex;
+  gap:5px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.sciModeBtn{
+  background:#eef2f7;
+  color:#334155;
+  border:1px solid #cbd5e1;
+  border-radius:999px;
+  padding:4px 10px;
+  cursor:pointer;
+  font-size:11.5px;
+  font-weight:600;
+  transition:background .12s ease,border-color .12s ease,color .12s ease,transform .08s ease;
+}
+.sciModeBtn:hover{background:#e2e8f0;border-color:#94a3b8;}
+.sciModeBtn:active{transform:scale(0.96);}
+.sciModeBtn.active{background:#2563eb;color:#fff;border-color:#1d4ed8;}
+.sciModeBtn.accent{background:#ecfeff;color:#0e7490;border-color:#a5f3fc;}
+.sciModeBtn.accent:hover{background:#cffafe;}
+#sciMemFlag{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11.5px;
+  color:#64748b;
+  background:#f1f5f9;
+  border:1px solid #cbd5e1;
+  border-radius:999px;
+  padding:3px 9px;
+  cursor:pointer;
+}
+#sciMemFlag.hasMem{
+  color:#1d4ed8;
+  background:#dbeafe;
+  border-color:#93c5fd;
+  font-weight:700;
+}
+#sciHistoryPanel{
+  display:none;
+  margin:0 0 10px;
+  padding:8px 10px;
+  border-radius:10px;
+  background:#ffffff;
+  border:1px solid #d8e1ec;
+  text-align:left;
+  max-height:170px;
+  overflow-y:auto;
+}
+#sciHistoryPanel.open{display:block;}
+.sciHistHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  font-weight:700;
+  color:#64748b;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  margin-bottom:6px;
+}
+.sciHistItem{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:5px 7px;
+  border-radius:7px;
+  cursor:pointer;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;
+  border-bottom:1px solid #f1f5f9;
+}
+.sciHistItem:last-child{border-bottom:0;}
+.sciHistItem:hover{background:#f1f5f9;}
+.sciHistExpr{color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sciHistVal{color:#0f172a;font-weight:700;white-space:nowrap;}
+.sciHistAdd{
+  border:1px solid #cbd5e1;
+  background:#f8fafc;
+  color:#334155;
+  border-radius:5px;
+  padding:1px 6px;
+  font-size:11px;
+  cursor:pointer;
+  flex:0 0 auto;
+}
+.sciHistAdd:hover{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8;}
+#sciGrid{display:block;margin:0 auto;}
+#sciSection{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 auto 10px;}
+#basicSection{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 auto;}
+#sciSection input[type="Button"],#basicSection input[type="Button"]{
+  width:100%;
+  padding:11px 4px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;
+  font-weight:600;
+  border-radius:10px;
+  border:1px solid #cbd5e1;
+  background:#ffffff;
+  color:#0f172a;
+  cursor:pointer;
+  box-shadow:0 1px 2px rgba(15,23,42,0.05);
+  transition:background .1s ease,transform .07s ease,box-shadow .1s ease;
+}
+#sciSection input[type="Button"]{
+  padding:8px 2px;
+  font-size:13px;
+}
+#sciSection input[type="Button"].sci{
+  background:#eef2ff;
+  border-color:#c7d2fe;
+  color:#312e81;
+}
+#sciSection input[type="Button"].sci:hover{background:#e0e7ff;}
+#basicSection input[type="Button"].op,#sciSection input[type="Button"].op{
+  background:#fff7ed;
+  border-color:#fdba74;
+  color:#9a3412;
+  font-weight:700;
+  font-size:17px;
+}
+#basicSection input[type="Button"].op:hover{background:#ffedd5;}
+#basicSection input[type="Button"].eq{
+  background:linear-gradient(180deg,#3b82f6,#2563eb);
+  color:#fff;
+  border-color:#1d4ed8;
+  font-weight:700;
+  font-size:18px;
+  padding:11px 4px;
+  box-shadow:0 3px 10px rgba(37,99,235,0.28);
+}
+#basicSection input[type="Button"].eq:hover{filter:brightness(1.06);}
 #basicSection input[type="Button"].eqSpan{grid-column:span 4;}
-#basicSection input[type="Button"].clr,#sciSection input[type="Button"].clr{background:#f5c6c6;border-color:#c66;}
-#sciSection input[type="Button"]:hover,#basicSection input[type="Button"]:hover{filter:brightness(0.93);}
+#basicSection input[type="Button"].clr,#sciSection input[type="Button"].clr{
+  background:#fef2f2;
+  border-color:#fca5a5;
+  color:#991b1b;
+}
+#basicSection input[type="Button"].clr:hover{background:#fee2e2;}
+#basicSection input[type="Button"]:hover{background:#f1f5f9;}
 #sciSection input[type="Button"]:active,#basicSection input[type="Button"]:active{transform:scale(.96);}
-@media (max-width:560px){#sciSection input[type="Button"],#basicSection input[type="Button"]{font-size:12px;padding:8px 1px;}}
+#sciToast{
+  min-height:16px;
+  margin-top:8px;
+  font-size:11.5px;
+  color:#2563eb;
+  font-weight:600;
+}
+@media (max-width:560px){
+  #sciCalcWrap{padding:12px;}
+  #sciReadOut{font-size:24px;}
+  #sciSection input[type="Button"],#basicSection input[type="Button"]{font-size:12.5px;padding:9px 2px;}
+}
 </style>
 <div id="sciCalcWrap">
-<div><input id="sciExprBox" name="Expr" type="Text" readonly="readonly" value="" placeholder="expression" /></div>
-<div><input id="sciReadOut" name="ReadOut" type="Text" size="24" value="0" autocomplete="off" /></div>
+<div id="sciDisplayCard">
+  <div id="sciExprRow">
+    <span id="sciLivePreview"></span>
+    <input id="sciExprBox" name="Expr" type="Text" readonly="readonly" value="" placeholder="0" />
+  </div>
+  <div><input id="sciReadOut" name="ReadOut" type="Text" size="24" value="0" autocomplete="off" /></div>
+</div>
 <div id="sciModeRow">
-<button type="button" class="sciModeBtn active" id="btnDeg" onclick="setAngleMode('deg')">DEG</button>
-<button type="button" class="sciModeBtn" id="btnRad" onclick="setAngleMode('rad')">RAD</button>
-<button type="button" class="sciModeBtn" id="btnInv" onclick="toggleInv()">INV</button>
-<button type="button" class="sciModeBtn" id="btnBasicSci" onclick="toggleSciPad()">Hide Sci</button>
-<span id="sciMemFlag" style="color:#888;">M: 0</span>
-
+  <div class="sciModeGroup">
+    <button type="button" class="sciModeBtn active" id="btnDeg" onclick="setAngleMode('deg')">DEG</button>
+    <button type="button" class="sciModeBtn" id="btnRad" onclick="setAngleMode('rad')">RAD</button>
+    <button type="button" class="sciModeBtn" id="btnInv" onclick="toggleInv()">INV</button>
+    <button type="button" class="sciModeBtn" id="btnBasicSci" onclick="toggleSciPad()">Hide Sci</button>
+    <button type="button" class="sciModeBtn" id="btnHistory" onclick="toggleHistory()">History</button>
+  </div>
+  <div class="sciModeGroup">
+    <button type="button" class="sciModeBtn accent" onclick="copyReadout()" title="Copy result to clipboard">Copy</button>
+    <button type="button" class="sciModeBtn accent" onclick="sendToNotes()" title="Append calculation to Scratch Pad notes">+ Notes</button>
+    <span id="sciMemFlag" onclick="MemRecall()" title="Click to recall memory">M: 0</span>
+  </div>
+</div>
+<div id="sciHistoryPanel">
+  <div class="sciHistHeader">
+    <span>History</span>
+    <button type="button" class="sciHistAdd" onclick="clearHistory()">Clear</button>
+  </div>
+  <div id="sciHistoryList"><div style="font-size:11.5px;color:#94a3b8;">No calculations yet.</div></div>
 </div>
 <div id="sciGrid">
 <div id="sciSectionWrap">
@@ -181,6 +404,7 @@
 <input type="Button" class="op eq eqSpan" value="  =  " onclick="Operation('=')" />
 </div>
 </div>
+<div id="sciToast"></div>
 </div>
 </FORM>
 </CENTER>
@@ -201,6 +425,26 @@ function SciSetReadout(v){ FKeyPad.ReadOut.value = v; syncUrl(); }
 function SciSetExpr(v){
   G_Expr = v;
   try{ FKeyPad.Expr.value = prettyExpr(v); }catch(e){}
+  updateLivePreview();
+}
+function updateLivePreview(){
+  try{
+    var el = document.getElementById("sciLivePreview");
+    if(!el) return;
+    if(!G_Expr || G_JustEvaluated || !/[+\-*\/^%!(]|mod|sin|cos|tan|ln|log|sqrt|cbrt|abs|pow10|expe|inv|fact/.test(G_Expr)){
+      el.textContent = "";
+      return;
+    }
+    var toks = tokenize(String(G_Expr).replace(/\u03C0/g,"pi").replace(/\u00D7/g,"*"));
+    var val = trimNum(evaluateTokens(toks));
+    if(val!==null && val!==undefined && isFinite(val)){
+      el.textContent = "= " + String(val);
+    } else {
+      el.textContent = "";
+    }
+  }catch(e){
+    try{ document.getElementById("sciLivePreview").textContent = ""; }catch(_){}
+  }
 }
 function prettyExpr(s){
   return String(s).replace(/\*/g,"\u00D7").replace(/pi/g,"\u03C0").replace(/mod/g," mod ");
@@ -484,6 +728,8 @@ function Evaluate(){
     if(val===null||val===undefined||!isFinite(val)) throw "r";
     SciSetReadout(String(val));
     try{ FKeyPad.Expr.value = prettyExpr(expr)+" ="; }catch(e){}
+    try{ document.getElementById("sciLivePreview").textContent = ""; }catch(e){}
+    pushHistory(prettyExpr(expr), String(val));
     G_Expr = String(val);
     G_JustEvaluated = true;
     G_Ans = val;
@@ -530,7 +776,115 @@ function MemRecall(){ensureFresh();SciSetExpr(G_Expr+String(G_Mem));SciSetReadou
 function MemStore(){var v=currentValue();if(v!==null){G_Mem=v;memFlag();}}
 function MemAdd(){var v=currentValue();if(v!==null){G_Mem+=v;memFlag();}}
 function MemSub(){var v=currentValue();if(v!==null){G_Mem-=v;memFlag();}}
-function memFlag(){try{document.getElementById("sciMemFlag").textContent="M: "+String(trimNum(G_Mem));}catch(e){}}
+function memFlag(){
+  try{
+    var el=document.getElementById("sciMemFlag");
+    if(!el) return;
+    var v=trimNum(G_Mem);
+    el.textContent="M: "+String(v);
+    el.className = v !== 0 ? "hasMem" : "";
+  }catch(e){}
+}
+var G_History = [];
+var G_HistKey = "csllc_sci_history_v1";
+var G_ToastTimer = null;
+function sciToast(msg){
+  try{
+    var el=document.getElementById("sciToast");
+    if(!el) return;
+    el.textContent=msg||"";
+    if(G_ToastTimer) clearTimeout(G_ToastTimer);
+    if(msg) G_ToastTimer=setTimeout(function(){ el.textContent=""; }, 1800);
+  }catch(e){}
+}
+function loadHistory(){
+  try{
+    var raw=localStorage.getItem(G_HistKey);
+    if(raw){ var arr=JSON.parse(raw); if(Array.isArray(arr)) G_History=arr.slice(0,25); }
+  }catch(e){}
+  renderHistory();
+}
+function saveHistory(){
+  try{ localStorage.setItem(G_HistKey, JSON.stringify(G_History.slice(0,25))); }catch(e){}
+}
+function pushHistory(exprStr, valStr){
+  if(!exprStr || exprStr===valStr) return;
+  G_History.unshift({expr:exprStr, val:valStr});
+  if(G_History.length>25) G_History.length=25;
+  saveHistory();
+  renderHistory();
+}
+function clearHistory(){
+  G_History=[];
+  saveHistory();
+  renderHistory();
+  sciToast("History cleared");
+}
+function toggleHistory(){
+  var p=document.getElementById("sciHistoryPanel");
+  var b=document.getElementById("btnHistory");
+  if(!p) return;
+  var open = p.classList.toggle("open");
+  if(b) b.className = "sciModeBtn" + (open ? " active" : "");
+}
+function recallHistory(idx){
+  var item=G_History[idx];
+  if(!item) return;
+  SciSetExpr(String(item.val));
+  SciSetReadout(String(item.val));
+  G_JustEvaluated=false;
+  sciToast("Loaded " + item.val);
+}
+function appendNoteLine(line){
+  var ta=document.getElementById("TextArea1");
+  if(!ta){ sciToast("Notes box not found"); return; }
+  var cur=ta.value||"";
+  ta.value = cur && !/\n$/.test(cur) ? (cur + "\n" + line) : (cur + line);
+  ta.scrollTop = ta.scrollHeight;
+  sciToast("Added to notes");
+}
+function sendToNotes(idx){
+  if(typeof idx==="number" && G_History[idx]){
+    var it=G_History[idx];
+    appendNoteLine(it.expr + " = " + it.val);
+    return;
+  }
+  var expr=(FKeyPad.Expr && FKeyPad.Expr.value || "").replace(/\s*=\s*$/,"").trim();
+  var val=SciGetReadout();
+  var line = (expr && expr!==val) ? (expr + " = " + val) : val;
+  appendNoteLine(line);
+}
+function copyReadout(){
+  var val=SciGetReadout();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(val).then(function(){ sciToast("Copied " + val); }, function(){ sciToast("Clipboard blocked"); });
+  } else {
+    try{ FKeyPad.ReadOut.select(); document.execCommand("copy"); sciToast("Copied " + val); }catch(e){ sciToast("Copy failed"); }
+  }
+}
+function escHtmlCalc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function renderHistory(){
+  var box=document.getElementById("sciHistoryList");
+  if(!box) return;
+  if(!G_History.length){
+    box.innerHTML='<div style="font-size:11.5px;color:#94a3b8;">No calculations yet.</div>';
+    return;
+  }
+  var html="";
+  for(var i=0;i<G_History.length;i++){
+    var it=G_History[i];
+    html+='<div class="sciHistItem" onclick="recallHistory('+i+')">' +
+      '<span class="sciHistExpr">'+escHtmlCalc(it.expr)+' =</span>' +
+      '<span style="display:inline-flex;align-items:center;gap:6px;">' +
+      '<span class="sciHistVal">'+escHtmlCalc(it.val)+'</span>' +
+      '<button type="button" class="sciHistAdd" title="Add to notes" onclick="event.stopPropagation();sendToNotes('+i+')">+</button>' +
+      '</span></div>';
+  }
+  box.innerHTML=html;
+}
+loadHistory();
 function setAngleMode(m){
   G_AngleMode=m;
   try{
@@ -561,6 +915,7 @@ document.addEventListener("keydown",function(e){
     var t=e.target, tag=(t&&t.tagName||"").toLowerCase();
     if(tag==="textarea") return;
     if(t&&t.id==="TextArea1") return;
+    if(t&&t.closest&&t.closest("#gg-drawer")) return;
     var k=e.key;
     if(/^[0-9]$/.test(k)){NumPressed(parseInt(k,10));e.preventDefault();}
     else if(k==="."){Decimal();e.preventDefault();}
